@@ -1,0 +1,481 @@
+Trainer Name - Pravinkumar Dabade
+Mobile # - 9665622460
+Email - dabade.pravinkumar@gmail.com
+
+Day-2
+
+S = Single Responsibility Principle
+O = Open Close Principle
+L = Liskvo Substitution Principle
+I = Interface Segrigation Principle
+D = Dependency Inversion Principle
+
+Object Oriented Programming in C# Language
+
+	4-Major Pillars of OOP
+		Abstraction 
+		Encapsulation [Class as Template] 
+[Access Modifiers - Private/Public/Protected/Internal/Protected Internal][Interface]
+		Inheritance [reusability - by extending the functionality of an entity]
+			Types - [Single/Multiple/Multilevel/Hybrid]
+			Generalization-To-Specialization
+			Class Types [Abstract/Concret/Sealed/Partial Class/Anonymous Class/Static Class]
+			Relationship - [IS-A/HAS-A]
+		Polymorphism
+			Static/Compile Time/Overloading/Early Binding
+			Dynamic/Run Time/Overrinding/Late Binding
+			
+			int addition(int num1);
+			int addition(int num1, int num2);
+			int addition(int num1,int num2, double num3);
+
+			double addition(double num1);
+
+	Initialization of data members in classes [Constructor]
+		1) Default/Parameterless
+		2) Parameterized
+		3) Copy
+		4) Static 
+
+	class Math{
+		int addition(int num1, int num2);		
+	}
+	class Calculator : Math {
+		override int addition(int num1, int num2);		
+	}
+
+Math calci=new Calculator();
+calci.addition();
+
+Adi - star/sony 
+	IStar obj = new TataskyService();
+aayushi - sony/recording = new TataskyService();
+	ISony obj = new TataskyService();
+nair - 4 packages = new TataskyService();
+	IStarsony obj = new TataskyService();
+
+SOA - Service Oriented Architecture [Web Services]
+
+class TataskyService : IStarSony{
+	starPackage(customerId, amount);
+	sonyPackage(customerId, amount);
+}
+
+interface IStart {
+	starPackage(customerId, amount);
+}
+
+interface ISony {
+	starPackage(customerId, amount);
+}
+interface IStarSony : IStar, ISony{
+
+}
+
+
+--------------------------------
+Class contains properties [Getter -Reading/Setter -Writing]
+	With Getter and Setter, you can validate the values, you can make these properties as readonly or writeonly properties
+
+	Function Parameters [Input/Out/Ref/Params]
+
+Day-3
+	Function Pointer => Delegate
+	Events
+
+1) Implement Bank ATM Console application using events and delegates
+	Take account number by asuming default balance of user
+	Ask user about the operation - [Credit/Debit]
+	Ask user for mobile number and balance slip [If user adds mobile number, send balance info via SMS][If user demands slip printing, print balance after the transaction]
+		Create on delegate with the name Bank and two events in a class ATM
+
+
+Day-4
+
+RDBMS SQL Query
+	select city, count(*) from Customers group by city;
+
+select */col1, col2, col3, ... from TableName
+where condition
+group by expression
+order by expression;
+
+Language Integrated Query [LINQ]
+
+1) 
+from variable_name in Collection(IEnumerable<T>/IQuerable<T>)
+select variable_name;
+
+2) 
+from variable_name in Collection(IEnumerable<T>/IQuerable<T>)
+where variable_name.propertyName==Value
+select variable_name;
+
+3) 
+from variable_name in Collection(IEnumerable<T>/IQuerable<T>)
+group varible_name by variable_name.property into group_variable
+select group_variable.key;
+
+4) 
+from variable_name in Collection(IEnumerable<T>/IQuerable<T>)
+orderby variable_name.propertyName descending
+select variable_name;
+
+5)
+from variable_name1 in Collection1(IEnumerable<T>/IQuerable<T>)
+join
+from variable_name2 in collection
+on variable_name1.propertyName equals varible_name2.propertyName
+select variable_name1 and Varaible2;
+
+Day-5
+
+Assignment - 
+	1) Perform join between Order and Employee
+	2) Generate Xml document using XLINQ [Linq-To-Xml]
+		<Employees>
+			<Employee EmployeeId="3289" EmployeeName="Alisha C." City="Mumbai">
+				<Orders>
+					<Order OrderId="383" OrderDate="" RequiredDate="" Quantity=""></Order>
+				</Orders>
+			</Employee>
+		</Employees>
+
+File IO [System.IO]
+	File class [Provides number of static methods using which we can perform file IO operations]
+	StreamReader
+	StreamWriter
+	FileStream
+
+	DriveInfo
+	DirectoryInfo
+	Directory
+	FileInfo
+
+Serialization and Deserialization
+	1) Searialization - Persisting the state of an object [In-Memory/File System/Database]. Or Writing the state of an Object
+	2) Deserialization - Reading the persisted state of an object from [In-Memory/File System/Database]
+
+	Searialization Types - 
+		1) Binary
+		2) Xml
+		3) SOAP - Simple Object Access Protcol [HTTP+XML] [Web Services]
+
+Day-6
+	Assembliy [.EXE/.DLL - Dynamic Link Library]
+
+		1) Private Assembly [Default]
+		2) Public/Global Assembly
+		3) Satellite Assembly
+
+	Access Modifiers - 
+		1) Private
+		2) Public
+		3) Protected
+		4) Internal - Internal is accessible within the assembly as an instance member and also to the inheritance but not accessible outside the assembly. Internal acts like public within the assembly
+		5) Protected Internal - Internal within the assembly and protected outside the assembly
+
+		Within the assembly class default access modifier is an internal or you can make it public and class members without access modifiers are private
+	class ABCD{
+		void printName(){
+		
+		}
+	}
+
+Steps to add DLL into GAC [Global Assembly Cache]
+	1) Generate SNK file - 
+		SNK - Strong Name Key File. This file contains - Public and Private Keys
+	2) Sign your assembly with SNK
+		Writing public key into the manifest of the DLL
+	3) Install signed assembly into GAC [You need Administrative Rights]
+		GacUtil.exe
+			gacutil -i path-of-the-dll
+
+
+Day - 7
+	Entity Framework [O/RM]
+	ADO.NET
+		Providers
+			System.Data.SqlClient
+			System.Data.Oledb
+			System.Data.Odbc
+			System.Data.OracleClient [ODP.NET] 
+			MySql.Data.MySqlClient [MySql.Data.dll file]
+
+Connection String
+	Server Name = Localhost/127.0.0.1
+	Port No = 3306
+	User Id=Pravinkumar
+	Password=Welcome@123
+	Database Name=InfowayPOSystemDB
+
+ConnectionString = "Data Source=localhost;PORT=3306;Initial Catalog=InfowayPOSystemDB;User Id=pravinkumar;password=Welcome@123;"
+
+ADO.NET Offers two architectures to connect with database [System.Data.DLL]
+	1) Disconnected Architecture [Master Data]
+		System.Data [Namespace]
+			DataSet [Collection of database tables called as DataTables and each table can be identified with index or name property]
+				There are two types of DataSet
+					1) Typed Dataset [.xsd][Design Time - Drag and Drop Tables]
+						It already knows which tables it will work with at compile time
+						Contains Primary and Foreign Key copy
+					2) Untyped Dataset [It is created at Runtime. It does not contain Primary and Foreign Key copy]
+
+				DataTable		DataView
+					DataColumn
+					DataRow
+		MySql.Data.MySqlClient [MySql.Data.dll]
+			MySqlConnection [Connection String = Connect with MySql Database Server]
+			MySqlDataAdaptper [Will open and close the connection automatically]
+			MySqlCommandBuilder [Will generate Select/Insert/Update/Delete queries automatically]
+	
+2) Connected Architecture [Transactional Data]
+			MySqlConnection
+			MySqlCommand [Class] [Connection must be open and close explicitly]
+				ExecuteReader() =>MySqlDataReader [Used for reading the data as fast as possible]
+				ExecuteNonQuery()=> Integer [Insert/Update/Delete]
+				ExecuteScalar()=> Object [Agreegate Query [Min/Max/Sum/Count/Avg]]
+
+				Stored Procedures
+
+
+Database contains - Master Data and Transactional Data
+
+Always add connection string in App.config or Web.config files. And to read this connection string from config files, add System.Configuration.dll reference in your project
+
+Assignments - 
+	1) Display Employees and Events data using DataGridView of Windows forms by adding connection string in App.config
+	2) Perform CRUD operations on Employees and Events tables using disconnected architecture along with navigation [First/Last/Previous/Next]
+
+ACID Properties
+
+
+Day - 8
+
+Assignments - 
+	1) Display Employees and Events data using DataGridView of Windows forms by adding connection string in App.config. Use Connected Architecture and Stored Procedure
+	2) Perform CRUD operations on Employees and Events tables along with navigation [First/Last/Previous/Next].  Use Connected Architecture and Stored Procedure
+
+Why Threading?
+	.NET Windows Applications are by default STA - [Single Threaded Apartment]
+	Developers work with two operations - 
+		1) CPU Bound Operations
+			[L1, L2, L3 Cache and RAM]
+			Ex. Calculation/String Manipulation/ In-Memory data manipulation
+		2) IO Bound Operations
+			Disk and Network
+[Native Thread - OS manages native thread]
+.NET CLR Manages the threads [The threads which are managed by Runtimes and Virtual Machines are know as Green Threads]
+
+TPL - Task Parallel Library [Parallel Programming - Usage all the CPUs of your machine]
+
+Day-9
+Import namespace System.Threading;
+
+Thread Synchronization [Avoid Race Condition]
+	Resource Sharing
+		1) Lock
+		2) Monitor
+		3) Mutex
+		4) Semaphore
+
+
+
+
+Day-10 
+	Web Application Developments
+	1) ASP.NET Web Forms
+	2) ASP.NET MVC [.NET Framework]
+
+MVC - M-Model/V-View/C-Controller
+
+	HTTP Request URL - HTTP Actions/Verbs [GET/POST/PUT/DELETE]
+		https://localhost:3673 [GET] - [Default Route] [View]
+		https://localhost:3673/home [GET] [Named Route] [View]
+		https://localhost:3673/home/about [GET] [Named Route] [View]
+		https://localhost:3673/home/contact [GET] [Named Route] [View]
+		https://localhost:3673/employees [GET] [Named Route] [View]
+		https://localhost:3673/employees/details/34934 [GET] [Parameterized Route]
+		https://localhost:3673/employee [POST]
+		https://localhost:3673/employee [PUT]
+		https://localhost:3673/employee [DELETE]
+
+	Declare Routes
+		https://localhost:3673/{controller}/{action}/{id}
+			1) Default Controller - HomeController
+			2) Default Action Method - Index()=>return View()
+			3) Id optional value
+
+Views extion is .cshtml [C# + HTML]
+Razor Engine = Parse and compile the CSHTML code and converts that code into HTML which will get send as a response to the request
+
+Controller Working - 
+	1) Controller can work alone [Without model and view] [Text output]
+	2) Controller can work with model only [Without View] [data - JSON]
+	3) Controller can work with view only [without Model] [Static View]
+	4) Controller can work with model and view [Dynamic data with view]
+
+Different return types of an Action method - 
+	1) Content() - Text output
+	2) Json() - JSON data on GET request
+	3) File() - CSS/JS/XML/... files
+	4) View() - View for an action method
+	
+Day-10 Assignments - 
+	1) Create ASP.NET MVC application
+	2) Add new controller with the name customers
+	3) Display customers with model and view
+	4) 4-different ways to work with controller
+	5) Find different return types of an action method
+
+Day-11
+	Introduction InfoWayEventsManagement Application [MVC] [Employee/Hr]
+		CRUD operations for Employees and Events
+		Security - Authentication, Authorization, Security Trimming
+		State Management
+If you want to pass extra data from controll's action method along with your model data, you can use
+
+	1) ViewBag - Dynamic object [Available only for single request]
+	2) ViewData - Dictionary Object [Available only for single request]
+	3) TempData - Dictionary Object [It will be available for next request]
+
+State Management - 
+
+	Non-Secured Data						Secured Data
+		Client Side							Server Side
+			1) HiddenField
+			2) Query String [name=value&name=value]				1) Session
+https://localhost:44334/Employees/SearchEmployees?city=Mumbai&country=India
+			3) Cookie 							2) Application
+				HttpCookie [Create and Read cookies]
+				1) Transient Cookie
+				2) Persistent Cookie
+			4) HTML 5
+				Web Storage
+					sessionStorage
+					localStorage
+				indexDB	
+				data- attributes
+
+Every web application identifies each request as an existing request using session Id. It checks session Id - 
+	1) Session Id Cookie
+	2) Seesion Id URL
+Session Timeout - 20 Minutes
+
+Day-12
+	Parameterized Route/Url
+		https://localhost:44334/Employees/Details/3
+	ASP.NET MVC Helper methods - 
+		@Html.ActionLink()//It will generate <a /> element/tag
+
+ASP.NET MVC Objects - 
+
+	1) Request - HttpRequest
+	2) Response - HttpResponse
+	3) Server
+	4) Session
+	5) Application
+	6) Context
+
+Application Request Lifecycle - Number of functions which gets executed as per the lifecycle of HttpRequest
+
+Ending the session - Session.Abandon();
+
+State Management on Server - Two Ways
+	1) In-Proc - In Process state management [Default]
+	2) Out-Of-Porc - Out of Process [1)State Server Windows Service, 2) Microsoft SQL Server]
+
+Server Side Session Load Balancing
+	1) ASP.NET State Server - Windows Service
+	2) Microsoft SQL server - Database
+
+Day-13
+	In Menubar/Navbar, use ActionLink helper method - 
+
+	IoC - [Inversion Of Control Container] and Dependency Injection
+
+	IoC Containers - 
+		Unity - Microsoft
+		Windcastle
+		Autofac
+		Nject
+		...
+		
+Stored Procedures For Authentication - 
+
+CREATE PROCEDURE AuthenticateUser(
+	p_Email varchar(100),
+	p_Password varchar(50)
+)
+BEGIN
+	select * from Users where email=p_Email and password = p_Password;
+END
+
+CREATE PROCEDURE GetUserRole(
+	p_EmailId varchar(50),
+   	p_Password varchar(50)
+)
+begin
+	SELECT RoleName from Roles WHERE RoleId=(SELECT RoleId from Users WHERE Email=p_EmailId AND password=p_Password);
+end
+
+
+Security Trimming
+	A concept where you remove or add the contents based on User or User's role
+
+Assignments for PoC- 
+	1) User Registration Form - Default Role Employee - 2
+		ISecurityRepostiory - RegisterUser(InfowayUser obj)
+	2) Employee CRUD Operations - [Like Events]
+
+
+Day-14
+	Create authentication cookie with some extra information which our application will use to grant/revoke the access to the resources
+	On logout remove the cookie
+	Authorization - Grant/Revoke the permissions from the logged-in users
+
+Network Programming - For sharing data and logic
+
+
+Windows Communication Foundation Services
+	Where? [Address]
+	How?   [Binding]
+	What?  [Contract]
+
+Steps - [System.ServiceModel.dll]
+	1) Create Service [Interface and Class]
+	2) Host the service and declare multiple endpoints [A/B/C] -configuration
+		[Self/IIS/WAS-Windows Activation Service]
+	3) Expose the endpoint to the client and using this endpoint client will connect with our service
+		Expose endpoints via WSDL [Web Service Description Language] [This is XML document]
+			Give WSDL to ScvUtil.exe tool for WCF
+				It will create a proxy class and expose endpoints to the client
+
+REST APIs - 
+	1) REST API Services follow some of the REST Principles
+	2) RESTFull API - follow all the REST Principles
+
+What is REST?
+	Representational State Transfer Architectural Style Development [Pure with HTTP - GET/POST/PUT/DELETE/PATCH/MERGE/...]
+	1) It should be stateless
+	2) Resource accesssability must be with URLs [https://localost:9090/api/employees]
+	3) It should not have any built-in encryption
+	4) It should not have session
+	5) Only use HTTP protocol
+	6) Result should be JSON/XML/ATOM/OData
+
+It is not a protocol/library
+
+Introduction to EF 6.x
+	POCO - Plain Old CLR Object
+	1) Database First Modeling - Used when you have ready made database. From this database you will create CLR objects
+	2) Model First Modeling - You will create classes using class diagrams and generate scripts using EF which DBA can execute and create new database along with number of tables
+	3) Code First Modeling - Using CLR objects we create new database and its tables based on classes
+
+Entity Framework Migrations
+	Enable Migration
+	Add Migrations
+	Update Database
+	
+
+
